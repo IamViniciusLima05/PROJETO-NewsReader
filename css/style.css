@@ -1,0 +1,71 @@
+/* NewsReader — jornal: serifa nos títulos, papel claro ou noite */
+:root { --fundo: #faf8f3; --cartao: #fff; --texto: #1a1814; --suave: #6f695e; --borda: #e6e0d4; --destaque: #b3261e; --tag: #f0ebe1; }
+body.escuro { --fundo: #121214; --cartao: #1b1b1f; --texto: #ecebe6; --suave: #9a978f; --borda: #2c2c31; --destaque: #ff6b5e; --tag: #26262b; }
+[hidden] { display: none !important; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--fundo); }
+body { margin: 0; color: var(--texto); font: 15px/1.55 "Inter", system-ui, sans-serif; background: var(--fundo); transition: background .3s, color .3s; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+.topo { border-bottom: 3px double var(--texto); background: var(--fundo); position: sticky; top: 0; z-index: 5; }
+.topo__linha { width: min(1080px, 100%); margin: 0 auto; padding: 14px 16px 6px; display: flex; align-items: center; gap: 14px; }
+.marca { margin: 0; font: 700 34px/1 "Newsreader", Georgia, serif; letter-spacing: -.5px; }
+.marca span { font-style: italic; color: var(--destaque); }
+.data { flex: 1; color: var(--suave); font-size: 13px; }
+.icone { border: 1px solid var(--borda); background: var(--cartao); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; }
+.fontes { width: min(1080px, 100%); margin: 0 auto; padding: 0 16px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.fontes button { flex: none; border: 0; background: none; padding: 8px 12px; cursor: pointer; font-weight: 600; color: var(--suave); border-bottom: 3px solid transparent; }
+.fontes [aria-selected="true"] { color: var(--texto); border-bottom-color: var(--destaque); }
+.fontes small { background: var(--tag); border-radius: 999px; padding: 0 7px; margin-left: 4px; font-size: 11px; }
+.app { width: min(1080px, 100%); margin: 0 auto; padding: 16px 16px 40px; }
+.barra { display: flex; gap: 8px; margin-bottom: 8px; }
+.barra input { flex: 1; border: 1px solid var(--borda); background: var(--cartao); border-radius: 10px; padding: 10px 14px; }
+.btn { border: 0; background: var(--texto); color: var(--fundo); font-weight: 600; padding: 10px 16px; border-radius: 10px; cursor: pointer; }
+.btn.ghost { background: var(--cartao); color: var(--texto); box-shadow: inset 0 0 0 1px var(--borda); }
+.btn.mais { display: block; margin: 20px auto 0; }
+.estado { margin: 0 0 12px; font-size: 13px; color: var(--suave); min-height: 20px; }
+.estado.offline { color: var(--destaque); font-weight: 600; }
+
+.destaque { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; margin-bottom: 18px; }
+.destaque:empty { display: none; }
+.principal, .lateral-dest article { background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.principal .img { aspect-ratio: 16 / 8; }
+.img { background: var(--g, var(--tag)); background-size: cover; position: relative; }
+.img.sem::after { content: attr(data-letra); position: absolute; inset: 0; display: grid; place-items: center; font: 700 64px "Newsreader", serif; color: rgba(255, 255, 255, .85); }
+.principal .corpo { padding: 16px 18px 18px; }
+.principal h2 { font: 700 30px/1.15 "Newsreader", Georgia, serif; margin: 6px 0 8px; }
+.principal p { margin: 0; color: var(--suave); }
+.lateral-dest { display: grid; gap: 12px; }
+.lateral-dest article { padding: 14px 16px; }
+.lateral-dest h3 { font: 600 19px/1.25 "Newsreader", Georgia, serif; margin: 6px 0; }
+.meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--suave); }
+.meta .fonte-tag { background: var(--tag); color: var(--texto); padding: 1px 8px; border-radius: 4px; font-weight: 600; }
+.titulo-link { text-decoration: none; }
+.titulo-link:hover { text-decoration: underline; text-decoration-color: var(--destaque); text-underline-offset: 3px; }
+.acoes { display: flex; gap: 6px; margin-top: auto; padding-top: 10px; }
+.acoes button, .acoes a { border: 1px solid var(--borda); background: none; border-radius: 8px; padding: 3px 10px; cursor: pointer; font-size: 12px; text-decoration: none; color: var(--suave); }
+.acoes [aria-pressed="true"] { color: var(--destaque); border-color: var(--destaque); }
+
+.noticias { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 24px; }
+.noticias li { border-top: 1px solid var(--borda); padding: 14px 0; display: grid; grid-template-columns: 1fr 88px; gap: 4px 14px; }
+.noticias li > div { display: flex; flex-direction: column; }
+.noticias .img { width: 88px; height: 88px; border-radius: 10px; grid-row: 1 / 3; grid-column: 2; }
+.noticias .img.sem::after { font-size: 34px; }
+.noticias h3 { font: 600 18px/1.25 "Newsreader", Georgia, serif; margin: 4px 0; }
+.noticias p { margin: 0; color: var(--suave); font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.noticias .lida h3 { color: var(--suave); }
+.esqueleto { background: linear-gradient(90deg, var(--tag) 25%, var(--borda) 50%, var(--tag) 75%); background-size: 200% 100%; animation: brilho 1.2s infinite; border-radius: 8px; height: 14px; margin: 6px 0; }
+@keyframes brilho { to { background-position: -200% 0; } }
+.vazio { color: var(--suave); text-align: center; padding: 30px 0; grid-column: 1 / -1; }
+mark { background: #ffe58a; color: #111; }
+.rodape { text-align: center; font-size: 12px; color: var(--suave); padding: 0 16px 30px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--texto); color: var(--fundo); padding: 10px 18px; border-radius: 12px; z-index: 10; }
+@media (max-width: 760px) {
+  .destaque { grid-template-columns: 1fr; }
+  .principal h2 { font-size: 24px; }
+  .marca { font-size: 28px; }
+  .data { display: none; }
+  .noticias li { grid-template-columns: 1fr 72px; }
+  .noticias .img { width: 72px; height: 72px; }
+}
